@@ -1,0 +1,7 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+
+# 部门资料（冻结考题、证据）按原始字节保存，保证 SHA 锁在任何检出中可复现（D21）
+docs/中层/*/资料/** -text

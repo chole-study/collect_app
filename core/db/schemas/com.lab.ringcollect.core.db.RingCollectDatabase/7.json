@@ -1,0 +1,1388 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 7,
+    "identityHash": "368e44735887bccc02a81a3025e21822",
+    "entities": [
+      {
+        "tableName": "participant",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `code` TEXT NOT NULL, `consentAtUtcMs` INTEGER NOT NULL, `serverUrl` TEXT, `enrolledAtUtcMs` INTEGER NOT NULL, `showCyclePrediction` INTEGER NOT NULL, `enrollmentId` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consentAtUtcMs",
+            "columnName": "consentAtUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serverUrl",
+            "columnName": "serverUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "enrolledAtUtcMs",
+            "columnName": "enrolledAtUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "showCyclePrediction",
+            "columnName": "showCyclePrediction",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enrollmentId",
+            "columnName": "enrollmentId",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "device",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ringType` TEXT NOT NULL, `mac` TEXT NOT NULL, `serial` TEXT, `model` TEXT, `firmware` TEXT, `adNamePrefix` TEXT, `deviceCode` TEXT, `boundAtUtcMs` INTEGER NOT NULL, `unboundAtUtcMs` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringType",
+            "columnName": "ringType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mac",
+            "columnName": "mac",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serial",
+            "columnName": "serial",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "model",
+            "columnName": "model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "firmware",
+            "columnName": "firmware",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "adNamePrefix",
+            "columnName": "adNamePrefix",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceCode",
+            "columnName": "deviceCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "boundAtUtcMs",
+            "columnName": "boundAtUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unboundAtUtcMs",
+            "columnName": "unboundAtUtcMs",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_device_mac",
+            "unique": true,
+            "columnNames": [
+              "mac"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_device_mac` ON `${TABLE_NAME}` (`mac`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sync_session",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `deviceId` INTEGER NOT NULL, `trigger` TEXT NOT NULL, `startedUtcMs` INTEGER NOT NULL, `endedUtcMs` INTEGER, `stageReached` TEXT, `error` TEXT, `complete` INTEGER NOT NULL, `rawCount` INTEGER NOT NULL, `sampleCount` INTEGER NOT NULL, `batteryPct` INTEGER, `firmware` TEXT, `reasonCode` TEXT, `reasonFile` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trigger",
+            "columnName": "trigger",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedUtcMs",
+            "columnName": "startedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endedUtcMs",
+            "columnName": "endedUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stageReached",
+            "columnName": "stageReached",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "error",
+            "columnName": "error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "complete",
+            "columnName": "complete",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawCount",
+            "columnName": "rawCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleCount",
+            "columnName": "sampleCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batteryPct",
+            "columnName": "batteryPct",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "firmware",
+            "columnName": "firmware",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reasonCode",
+            "columnName": "reasonCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reasonFile",
+            "columnName": "reasonFile",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_cursor",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deviceId` INTEGER NOT NULL, `stream` TEXT NOT NULL, `value` TEXT NOT NULL, `updatedUtcMs` INTEGER NOT NULL, `ackedValue` TEXT, PRIMARY KEY(`deviceId`, `stream`))",
+        "fields": [
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stream",
+            "columnName": "stream",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedUtcMs",
+            "columnName": "updatedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ackedValue",
+            "columnName": "ackedValue",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "deviceId",
+            "stream"
+          ]
+        }
+      },
+      {
+        "tableName": "raw_packet",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `deviceId` INTEGER NOT NULL, `sessionId` INTEGER NOT NULL, `hostUtcMs` INTEGER NOT NULL, `kind` TEXT NOT NULL, `deviceTs` TEXT, `deviceTsUtcMs` INTEGER, `payload` BLOB NOT NULL, `decodedJson` TEXT, `decoderVersion` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "sessionId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hostUtcMs",
+            "columnName": "hostUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceTs",
+            "columnName": "deviceTs",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceTsUtcMs",
+            "columnName": "deviceTsUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "BLOB",
+            "notNull": true
+          },
+          {
+            "fieldPath": "decodedJson",
+            "columnName": "decodedJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "decoderVersion",
+            "columnName": "decoderVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_raw_packet_deviceId_kind_deviceTs_payload",
+            "unique": true,
+            "columnNames": [
+              "deviceId",
+              "kind",
+              "deviceTs",
+              "payload"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_raw_packet_deviceId_kind_deviceTs_payload` ON `${TABLE_NAME}` (`deviceId`, `kind`, `deviceTs`, `payload`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sample",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deviceId` INTEGER NOT NULL, `metric` TEXT NOT NULL, `tsUtcMs` INTEGER NOT NULL, `seq` INTEGER NOT NULL, `value` REAL, `value2` REAL, `endUtcMs` INTEGER, `quality` INTEGER, `source` TEXT NOT NULL, `rawPacketId` INTEGER, `extraJson` TEXT, PRIMARY KEY(`deviceId`, `metric`, `tsUtcMs`, `seq`))",
+        "fields": [
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metric",
+            "columnName": "metric",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tsUtcMs",
+            "columnName": "tsUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seq",
+            "columnName": "seq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "value2",
+            "columnName": "value2",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "endUtcMs",
+            "columnName": "endUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "quality",
+            "columnName": "quality",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawPacketId",
+            "columnName": "rawPacketId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "extraJson",
+            "columnName": "extraJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "deviceId",
+            "metric",
+            "tsUtcMs",
+            "seq"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_sample_metric_tsUtcMs",
+            "unique": false,
+            "columnNames": [
+              "metric",
+              "tsUtcMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sample_metric_tsUtcMs` ON `${TABLE_NAME}` (`metric`, `tsUtcMs`)"
+          }
+        ]
+      },
+      {
+        "tableName": "user_label",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `type` TEXT NOT NULL, `startUtcMs` INTEGER NOT NULL, `endUtcMs` INTEGER, `localDate` TEXT, `valueJson` TEXT NOT NULL, `createdUtcMs` INTEGER NOT NULL, `updatedUtcMs` INTEGER NOT NULL, `deleted` INTEGER NOT NULL, `sessionId` INTEGER, `source` TEXT NOT NULL, `tzOffsetMin` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startUtcMs",
+            "columnName": "startUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcMs",
+            "columnName": "endUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "localDate",
+            "columnName": "localDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "valueJson",
+            "columnName": "valueJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdUtcMs",
+            "columnName": "createdUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedUtcMs",
+            "columnName": "updatedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deleted",
+            "columnName": "deleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "sessionId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tzOffsetMin",
+            "columnName": "tzOffsetMin",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "waveform_file",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `deviceId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `path` TEXT NOT NULL, `startUtcMs` INTEGER NOT NULL, `endUtcMs` INTEGER NOT NULL, `recordCount` INTEGER NOT NULL, `bytes` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "path",
+            "columnName": "path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startUtcMs",
+            "columnName": "startUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcMs",
+            "columnName": "endUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordCount",
+            "columnName": "recordCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bytes",
+            "columnName": "bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_waveform_file_path",
+            "unique": true,
+            "columnNames": [
+              "path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_waveform_file_path` ON `${TABLE_NAME}` (`path`)"
+          }
+        ]
+      },
+      {
+        "tableName": "capture_file",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`relPath` TEXT NOT NULL, `version` INTEGER NOT NULL, `bytes` INTEGER NOT NULL, `sha256` TEXT NOT NULL, `localPath` TEXT NOT NULL, `firstSeenUtcMs` INTEGER NOT NULL, `appendOfVersion` INTEGER, `parsed` INTEGER NOT NULL, `exportedIn` INTEGER, PRIMARY KEY(`relPath`, `version`))",
+        "fields": [
+          {
+            "fieldPath": "relPath",
+            "columnName": "relPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bytes",
+            "columnName": "bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localPath",
+            "columnName": "localPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstSeenUtcMs",
+            "columnName": "firstSeenUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appendOfVersion",
+            "columnName": "appendOfVersion",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "parsed",
+            "columnName": "parsed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exportedIn",
+            "columnName": "exportedIn",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "relPath",
+            "version"
+          ]
+        }
+      },
+      {
+        "tableName": "export_record",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdUtcMs` INTEGER NOT NULL, `rangeStartUtcMs` INTEGER NOT NULL, `rangeEndUtcMs` INTEGER NOT NULL, `fileName` TEXT NOT NULL, `bytes` INTEGER NOT NULL, `sha256` TEXT NOT NULL, `savedPath` TEXT, `uploadId` TEXT, `uploadedUtcMs` INTEGER, `uploadStatus` TEXT NOT NULL, `enrollmentId` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdUtcMs",
+            "columnName": "createdUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rangeStartUtcMs",
+            "columnName": "rangeStartUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rangeEndUtcMs",
+            "columnName": "rangeEndUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileName",
+            "columnName": "fileName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bytes",
+            "columnName": "bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "savedPath",
+            "columnName": "savedPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "uploadId",
+            "columnName": "uploadId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "uploadedUtcMs",
+            "columnName": "uploadedUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "uploadStatus",
+            "columnName": "uploadStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enrollmentId",
+            "columnName": "enrollmentId",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "capture_manifest",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sha256` TEXT NOT NULL, `importedUtcMs` INTEGER NOT NULL, PRIMARY KEY(`sha256`))",
+        "fields": [
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importedUtcMs",
+            "columnName": "importedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "sha256"
+          ]
+        }
+      },
+      {
+        "tableName": "participant_history",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `code` TEXT NOT NULL, `consentAtUtcMs` INTEGER NOT NULL, `serverUrl` TEXT, `enrolledAtUtcMs` INTEGER NOT NULL, `showCyclePrediction` INTEGER NOT NULL, `endedAtUtcMs` INTEGER NOT NULL, `endReason` TEXT NOT NULL, `enrollmentId` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consentAtUtcMs",
+            "columnName": "consentAtUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serverUrl",
+            "columnName": "serverUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "enrolledAtUtcMs",
+            "columnName": "enrolledAtUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "showCyclePrediction",
+            "columnName": "showCyclePrediction",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endedAtUtcMs",
+            "columnName": "endedAtUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endReason",
+            "columnName": "endReason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enrollmentId",
+            "columnName": "enrollmentId",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "collection_session",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sessionUuid` TEXT NOT NULL, `ringSessionId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `activityTypeId` INTEGER, `catalogVersion` INTEGER, `startUtcMs` INTEGER NOT NULL, `endUtcMs` INTEGER, `startTzOffsetMin` INTEGER NOT NULL, `endTzOffsetMin` INTEGER, `nightLocalDate` TEXT, `sourceStart` TEXT NOT NULL, `sourceEnd` TEXT, `status` TEXT NOT NULL, `endReason` TEXT, `ringProfile` TEXT NOT NULL, `ringMarkStartState` TEXT NOT NULL, `ringMarkEndState` TEXT NOT NULL, `ringMarkStartRingTsS` INTEGER, `ringMarkEndRingTsS` INTEGER, `ringMarkStartSeq` INTEGER, `ringMarkEndSeq` INTEGER, `maxDurationMin` INTEGER NOT NULL, `batteryStartPct` INTEGER, `batteryEndPct` INTEGER, `rpeScale` TEXT, `rpe` INTEGER, `flagsJson` TEXT NOT NULL, `markRetryCount` INTEGER NOT NULL, `note` TEXT, `createdUtcMs` INTEGER NOT NULL, `updatedUtcMs` INTEGER NOT NULL, `deleted` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionUuid",
+            "columnName": "sessionUuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringSessionId",
+            "columnName": "ringSessionId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activityTypeId",
+            "columnName": "activityTypeId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "catalogVersion",
+            "columnName": "catalogVersion",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "startUtcMs",
+            "columnName": "startUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcMs",
+            "columnName": "endUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "startTzOffsetMin",
+            "columnName": "startTzOffsetMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endTzOffsetMin",
+            "columnName": "endTzOffsetMin",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "nightLocalDate",
+            "columnName": "nightLocalDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceStart",
+            "columnName": "sourceStart",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceEnd",
+            "columnName": "sourceEnd",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endReason",
+            "columnName": "endReason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ringProfile",
+            "columnName": "ringProfile",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringMarkStartState",
+            "columnName": "ringMarkStartState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringMarkEndState",
+            "columnName": "ringMarkEndState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringMarkStartRingTsS",
+            "columnName": "ringMarkStartRingTsS",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ringMarkEndRingTsS",
+            "columnName": "ringMarkEndRingTsS",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ringMarkStartSeq",
+            "columnName": "ringMarkStartSeq",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ringMarkEndSeq",
+            "columnName": "ringMarkEndSeq",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "maxDurationMin",
+            "columnName": "maxDurationMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batteryStartPct",
+            "columnName": "batteryStartPct",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "batteryEndPct",
+            "columnName": "batteryEndPct",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "rpeScale",
+            "columnName": "rpeScale",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rpe",
+            "columnName": "rpe",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "flagsJson",
+            "columnName": "flagsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "markRetryCount",
+            "columnName": "markRetryCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdUtcMs",
+            "columnName": "createdUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedUtcMs",
+            "columnName": "updatedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deleted",
+            "columnName": "deleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_collection_session_sessionUuid",
+            "unique": true,
+            "columnNames": [
+              "sessionUuid"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_collection_session_sessionUuid` ON `${TABLE_NAME}` (`sessionUuid`)"
+          },
+          {
+            "name": "index_collection_session_ringSessionId",
+            "unique": true,
+            "columnNames": [
+              "ringSessionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_collection_session_ringSessionId` ON `${TABLE_NAME}` (`ringSessionId`)"
+          },
+          {
+            "name": "index_collection_session_kind_startUtcMs",
+            "unique": false,
+            "columnNames": [
+              "kind",
+              "startUtcMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_collection_session_kind_startUtcMs` ON `${TABLE_NAME}` (`kind`, `startUtcMs`)"
+          },
+          {
+            "name": "index_collection_session_nightLocalDate",
+            "unique": false,
+            "columnNames": [
+              "nightLocalDate"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_collection_session_nightLocalDate` ON `${TABLE_NAME}` (`nightLocalDate`)"
+          }
+        ]
+      },
+      {
+        "tableName": "activity_type_catalog",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`catalogVersion` INTEGER NOT NULL, `activityTypeId` INTEGER NOT NULL, `nameZh` TEXT NOT NULL, `nameEn` TEXT NOT NULL, `compendiumCode` TEXT NOT NULL, `compendiumEdition` TEXT NOT NULL, `metNominal` REAL NOT NULL, `wearFeasibility` TEXT NOT NULL, `wearHintZh` TEXT, `streamsRequiredJson` TEXT NOT NULL, `accRateHzMin` INTEGER NOT NULL, `minDurationSRecommended` INTEGER NOT NULL, `maxDurationMin` INTEGER NOT NULL, `ringProfile` TEXT NOT NULL, `v1Enabled` INTEGER NOT NULL, `priorityRank` INTEGER, `deprecatedInVersion` INTEGER, PRIMARY KEY(`catalogVersion`, `activityTypeId`))",
+        "fields": [
+          {
+            "fieldPath": "catalogVersion",
+            "columnName": "catalogVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activityTypeId",
+            "columnName": "activityTypeId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameZh",
+            "columnName": "nameZh",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameEn",
+            "columnName": "nameEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "compendiumCode",
+            "columnName": "compendiumCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "compendiumEdition",
+            "columnName": "compendiumEdition",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metNominal",
+            "columnName": "metNominal",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wearFeasibility",
+            "columnName": "wearFeasibility",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wearHintZh",
+            "columnName": "wearHintZh",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "streamsRequiredJson",
+            "columnName": "streamsRequiredJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accRateHzMin",
+            "columnName": "accRateHzMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minDurationSRecommended",
+            "columnName": "minDurationSRecommended",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxDurationMin",
+            "columnName": "maxDurationMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringProfile",
+            "columnName": "ringProfile",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "v1Enabled",
+            "columnName": "v1Enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priorityRank",
+            "columnName": "priorityRank",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deprecatedInVersion",
+            "columnName": "deprecatedInVersion",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "catalogVersion",
+            "activityTypeId"
+          ]
+        }
+      },
+      {
+        "tableName": "attachment",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ownerType` TEXT NOT NULL, `ownerId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `mime` TEXT NOT NULL, `path` TEXT NOT NULL, `sha256` TEXT NOT NULL, `bytes` INTEGER NOT NULL, `width` INTEGER NOT NULL, `height` INTEGER NOT NULL, `exifStripped` INTEGER NOT NULL, `capturedUtcMs` INTEGER NOT NULL, `qualityFlag` TEXT, `createdUtcMs` INTEGER NOT NULL, `exportedUtcMs` INTEGER, `purgedUtcMs` INTEGER, `deleted` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ownerType",
+            "columnName": "ownerType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ownerId",
+            "columnName": "ownerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mime",
+            "columnName": "mime",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "path",
+            "columnName": "path",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bytes",
+            "columnName": "bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "width",
+            "columnName": "width",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "height",
+            "columnName": "height",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exifStripped",
+            "columnName": "exifStripped",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedUtcMs",
+            "columnName": "capturedUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "qualityFlag",
+            "columnName": "qualityFlag",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdUtcMs",
+            "columnName": "createdUtcMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exportedUtcMs",
+            "columnName": "exportedUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "purgedUtcMs",
+            "columnName": "purgedUtcMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deleted",
+            "columnName": "deleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_attachment_path",
+            "unique": true,
+            "columnNames": [
+              "path"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_attachment_path` ON `${TABLE_NAME}` (`path`)"
+          },
+          {
+            "name": "index_attachment_ownerType_ownerId",
+            "unique": false,
+            "columnNames": [
+              "ownerType",
+              "ownerId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attachment_ownerType_ownerId` ON `${TABLE_NAME}` (`ownerType`, `ownerId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ring_session_mark",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deviceId` INTEGER NOT NULL, `recordSeq` INTEGER NOT NULL, `ringTsS` INTEGER NOT NULL, `markKind` TEXT NOT NULL, `sessionKind` TEXT NOT NULL, `ringSessionId` INTEGER NOT NULL, `activityTypeId` INTEGER, `userTsS` INTEGER, `endReason` INTEGER, `flags` INTEGER NOT NULL, PRIMARY KEY(`deviceId`, `recordSeq`))",
+        "fields": [
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordSeq",
+            "columnName": "recordSeq",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringTsS",
+            "columnName": "ringTsS",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "markKind",
+            "columnName": "markKind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionKind",
+            "columnName": "sessionKind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ringSessionId",
+            "columnName": "ringSessionId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activityTypeId",
+            "columnName": "activityTypeId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "userTsS",
+            "columnName": "userTsS",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "endReason",
+            "columnName": "endReason",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "flags",
+            "columnName": "flags",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "deviceId",
+            "recordSeq"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ring_session_mark_ringSessionId",
+            "unique": false,
+            "columnNames": [
+              "ringSessionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ring_session_mark_ringSessionId` ON `${TABLE_NAME}` (`ringSessionId`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '368e44735887bccc02a81a3025e21822')"
+    ]
+  }
+}

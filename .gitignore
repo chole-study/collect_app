@@ -1,0 +1,67 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+.kotlin/
+local.properties
+
+# 签名材料：永不入库
+keystore.properties
+*.jks
+*.keystore
+*.key
+*.p12
+*.pfx
+
+# tools/capture_clone 里有采集版克隆用的签名私钥（oura-capture-clone.key）和重签名后的 APK，整个目录不入库
+tools/capture_clone/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# docs/refs 里的第三方大文件：采集套件的 APK（android/，约 350 MB）和 Windows 运行时（runtime/，约 120 MB），
+# 由采集套件作者单独分发，不入库。其余文档、分析脚本（pc/）、证书（certs/）都入库。
+docs/refs/OuraCaptureSuite/**/android/
+docs/refs/OuraCaptureSuite/**/runtime/
+
+# 第3轮：文档中的安装包、审查源码快照与构建产物不入库
+docs/**/*.apk
+docs/**/审查快照_*/
+docs/**/build/
+
+# 大体积压缩包、原始传感器数据与环境变量永不入库
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rce
+.env
+.env.*
+**/.env*
+原始数据/
+
+# 纯代码模式：暂不上传文档、日志、汇报与办公附件（本地保留不动）
+/docs/
+*.md
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+*.xlsx
+*.xls
+*.log
+*.txt
+!**/requirements*.txt
+!**/CMakeLists.txt

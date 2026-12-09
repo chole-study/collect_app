@@ -1,0 +1,4 @@
+# Tested with Python 3.9.6. cryptography is required for .rce decryption;
+# pytest runs the synthetic acceptance-tool self-tests documented in README.
+cryptography==50.0.2
+pytest==8.4.2

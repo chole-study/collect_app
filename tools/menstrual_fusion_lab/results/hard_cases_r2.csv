@@ -1,0 +1,13 @@
+subject_id,cycle_index,tier,horizon,model,cycle_length,signed_error_days,abs_error_days,causal_coverage,retrospective_amp_c,reason
+SUBJ_e4764085,2,tier_A_high,T-3d,fusion_ridge,29,15.0,15.0,1.0,-0.04,weak_biphasic
+SUBJ_e4764085,3,tier_A_high,T-3d,fusion_ridge,39,7.0,7.0,0.757,-0.108,weak_biphasic
+SUBJ_5809c221,3,tier_B_usable,T-3d,fusion_ridge,29,5.0,5.0,0.63,,model_residual
+SUBJ_2aa90c90,4,tier_A_high,T-3d,fusion_ridge,26,4.0,4.0,1.0,0.03,weak_biphasic
+SUBJ_bff0159d,6,tier_A_high,T-3d,fusion_ridge,23,4.0,4.0,0.952,0.071,weak_biphasic
+SUBJ_ca5880c5,6,tier_A_high,T-3d,fusion_ridge,30,4.0,4.0,0.929,0.582,model_residual
+SUBJ_01c04adf,6,tier_A_high,T-3d,fusion_ridge,27,3.0,3.0,0.96,0.456,model_residual
+SUBJ_03e8e56d,3,tier_A_high,T-3d,fusion_ridge,27,3.0,3.0,0.96,0.308,model_residual
+SUBJ_03e8e56d,4,tier_A_high,T-3d,fusion_ridge,28,3.0,3.0,1.0,0.246,model_residual
+SUBJ_5809c221,5,tier_A_high,T-3d,fusion_ridge,30,3.0,3.0,0.857,0.085,weak_biphasic
+SUBJ_5cb39407,4,tier_A_high,T-3d,fusion_ridge,26,3.0,3.0,1.0,0.426,model_residual
+SUBJ_bff0159d,1,tier_C_low_coverage,T-3d,fusion_ridge,25,3.0,3.0,0.0,,coverage_gap

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_workspace_initialization_failed">本机采集初始化未完成</string>
+    <string name="local_workspace_retry">重试</string>
+    <string name="app_name">戒指数据采集</string>
+
+    <!-- 入组 -->
+    <string name="onboard_welcome_title">欢迎使用数据采集</string>
+    <string name="onboard_welcome_body">本 App 用于研究项目：连接自研戒指、记录睡眠 / 运动 / 经期、导入配套采集包并加密导出。不是消费级健康产品，不提供健康分析或医疗建议。</string>
+    <string name="onboard_start">开始设置</string>
+    <string name="onboard_skip_demo">跳过：查看已入组界面</string>
+    <string name="onboard_consent_title">知情同意</string>
+    <string name="onboard_consent_body">请确认您已阅读研究员提供的知情同意书，并同意参与本数据采集。</string>
+    <string name="onboard_consent_check">我已阅读并同意参与</string>
+    <string name="onboard_next">下一步</string>
+    <string name="onboard_back">返回</string>
+    <string name="onboard_permissions_title">需要这些权限</string>
+    <string name="onboard_perm_bt">蓝牙</string>
+    <string name="onboard_perm_bt_hint">连接自研戒指</string>
+    <string name="onboard_perm_notif">通知</string>
+    <string name="onboard_perm_notif_hint">同步与提醒</string>
+    <string name="onboard_perm_storage">存储 / 文件</string>
+    <string name="onboard_perm_storage_hint">选择配套采集导出包</string>
+    <string name="onboard_perm_will_ask">将请求</string>
+    <string name="onboard_perm_continue">授权并继续</string>
+    <string name="onboard_qr_title">扫码入组</string>
+    <string name="onboard_qr_body">扫描研究员二维码，写入被试编号、上传设置与加密密钥。</string>
+    <string name="onboard_qr_simulate">模拟扫码成功</string>
+    <string name="onboard_companion_title">配套采集说明</string>
+    <string name="onboard_companion_body">研究员提供的配套设备完成同步后，用导出助手生成加密包，可在本 App 内导入。</string>
+    <string name="onboard_companion_installed">配套导出助手已就绪</string>
+    <string name="onboard_companion_export_dir">推荐导出目录</string>
+    <string name="onboard_companion_export_dir_value">Download/RingCompanion/</string>
+    <string name="onboard_companion_zip_pending">待首次导入</string>
+    <string name="onboard_companion_zip_done">已导入</string>
+    <string name="onboard_companion_view_steps">查看导入步骤</string>
+    <string name="onboard_companion_continue">继续绑定自研戒指</string>
+    <string name="onboard_ring_title">绑定自研戒指</string>
+    <string name="onboard_ring_body">将自研戒指放在手机旁，从列表选择（按信号强度，显示 MAC 后四位）。</string>
+    <string name="onboard_done_title">设置完成</string>
+    <string name="onboard_done_body">可以开始记录睡眠、运动和经期，并同步数据。配套采集包可在「我的」中导入。</string>
+    <string name="onboard_done_enter">进入 App</string>
+
+    <!-- Tab D11 -->
+    <string name="tab_mine">我的</string>
+
+    <!-- 采集主页 -->
+
+    <!-- 顶栏 / 设备 -->
+    <string name="action_sync">同步</string>
+    <string name="action_export_encrypted">加密导出</string>
+    <string name="ring_self">自研戒指</string>
+    <string name="mine_reference_ring">参考戒指</string>
+    <string name="mine_ring_connect">连接</string>
+    <string name="mine_ring_export">导出</string>
+    <string name="mine_export_both_rings">一键导出两种数据</string>
+    <string name="companion_capture_title">对照设备数据（可选）</string>
+    <string name="companion_status_imported">已导入</string>
+    <string name="companion_status_pending">仅使用自研戒指无需导入</string>
+    <string name="companion_last_import_fmt">最近导入 %1$s</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_disconnected">未连接</string>
+    <string name="status_syncing">同步中</string>
+    <string name="battery_fmt">电量 %1$d%%</string>
+    <string name="ring_last_sync_fmt">上次同步 %1$s</string>
+    <string name="companion_not_ready_banner">配套采集尚未导入，自研戒指可先正常使用。点此处查看导入步骤。</string>
+    <string name="companion_stale_banner">配套采集已超过 18 小时未更新，请按研究员说明重新导出并导入。</string>
+    <string name="label_save">保存</string>
+    <string name="not_worn_title">登记未佩戴</string>
+
+    <!-- 我的 -->
+    <string name="mine_title">我的</string>
+    <string name="mine_participant">被试编号 %1$s</string>
+    <string name="mine_companion_import">导入对照设备数据包（ZIP）</string>
+    <string name="mine_sync_log">同步记录</string>
+    <string name="mine_export_history">导出记录</string>
+    <string name="mine_not_worn">登记未佩戴</string>
+    <string name="mine_rescan">重新扫码 / 补录密钥</string>
+    <string name="mine_keepalive">后台保活设置</string>
+    <string name="mine_rescan_confirm">二维码属于其他入组。若要更换，请先结束当前入组，再重新扫码。已采集数据将保留。</string>
+    <string name="mine_rescan_ok">结束当前入组</string>
+    <string name="scan_enrollment_qr">扫描入组二维码</string>
+    <string name="scan_qr_prompt">请对准研究人员提供的入组二维码</string>
+    <string name="scan_cancelled">扫码已取消，入组信息未更改</string>
+    <string name="scan_failed">无法打开相机，请检查相机权限后重试</string>
+    <string name="camera_permission_needed">拍照需要相机权限，请允许后重试</string>
+    <string name="export_missing_key">请联系研究人员重新扫码</string>
+    <string name="export_checking_key">正在检查导出密钥</string>
+    <string name="export_needs_reexport">需重新导出 · 旧文件已禁止上传</string>
+    <string name="cancel">取消</string>
+
+    <!-- 同步 -->
+    <string name="sync_sheet_title">同步</string>
+    <string name="sync_sheet_companion_step1">1. 在配套设备上完成同步（按研究员说明）</string>
+    <string name="sync_sheet_companion_step2">2. 用导出助手生成配套采集包</string>
+    <string name="sync_sheet_companion_step3">3. 在本 App「我的」中选择文件导入</string>
+    <string name="sync_sheet_open_companion">查看导入说明</string>
+    <string name="sync_sheet_pick_zip">选择文件导入</string>
+    <string name="sync_sheet_ring">自研戒指将通过蓝牙自动同步</string>
+    <string name="sync_now">开始同步</string>
+    <string name="sync_row_fmt">%1$s · %2$s</string>
+    <string name="sync_result_ok">成功</string>
+    <string name="sync_result_fail">失败</string>
+
+    <!-- 配套采集导入 -->
+    <string name="companion_import_title">导入配套采集包</string>
+    <string name="companion_import_pick">选择文件</string>
+    <string name="companion_import_success">导入成功，状态已更新。</string>
+    <string name="companion_import_fail_title">导入未完成</string>
+    <string name="companion_import_fail_body">包不完整，请重新导出后再次选择文件。</string>
+    <string name="companion_guide_title">配套采集导入步骤</string>
+
+    <!-- 导出 -->
+    <string name="export_sheet_title">加密导出</string>
+    <string name="export_mode_incremental">仅导出上次之后的新数据</string>
+    <string name="export_mode_full">导出全部数据</string>
+    <string name="export_upload">同时上传密文</string>
+    <string name="export_upload_hint">导出手机中已保存的数据；需要戒指最新数据请先同步。默认仅保存在本机。</string>
+    <string name="export_done_title">已加密打包</string>
+    <string name="export_done_body">数据已加密保存，本机不保留明文包。</string>
+    <string name="export_encrypted_filename_example">P023_20261101-20261111.rce</string>
+    <string name="export_close">完成</string>
+    <string name="export_history_title">导出记录</string>
+    <string name="export_history_row">%1$s · %2$d KB</string>
+
+    <!-- 同步日志 -->
+    <string name="sync_log_title">同步记录</string>
+    <string name="sync_log_researcher_hint">仅显示成功或失败，不包含数据内容。</string>
+
+    <string name="loading">请稍候…</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+</resources>

@@ -1,0 +1,1 @@
+# release 混淆规则（WP6 之后按需补充）。当前 isMinifyEnabled = false。
